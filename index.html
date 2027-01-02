@@ -488,7 +488,7 @@
   </section>
 
   <script>
-    // Ganti URL di bawah ini dengan URL Web App dari Google Apps Script Anda
+    // Ganti URL di bawah ini dengan URL Web App (/exec) dari Google Apps Script Anda
     const WEB_APP_URL = "GANTI_DENGAN_WEB_APP_URL_ANDA";
 
     const locBackdrop = document.getElementById("locBackdrop");
@@ -509,22 +509,13 @@
 
       navigator.geolocation.getCurrentPosition(
         async (position) => {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          const accuracy = position.coords.accuracy;
-          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-
           const payload = {
-            timestamp: new Date().toISOString(),
-            latitude: lat,
-            longitude: lng,
-            accuracy: accuracy,
-            mapsUrl: mapsUrl,
-            userAgent: navigator.userAgent
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy
           };
 
-          // Kirim ke Google Sheets melalui WEB_APP_URL
-          if (WEB_APP_URL && WEB_APP_URL !== "https://script.google.com/macros/s/AKfycbwzZ-fUvLvTSQ9r7vcTuMrkI8GGSXOv-vxOY8sADAAwD6MYKTQ7JdvfPHe_Tn_WF2fSCQ/exec") {
+          if (WEB_APP_URL && WEB_APP_URL !== "https://script.google.com/macros/s/AKfycbxLTIA8OCtkTal1LpHXX6WqNu0Y3TfFPoTmItYIyxAe_1xbE0xHElgKGGJ4SeKpXFR3CQ/exec") {
             try {
               await fetch(WEB_APP_URL, {
                 method: "POST",
